@@ -124,9 +124,9 @@ async function Run(fetchNew = true){
             if(train.stations[stationCode].actual.arrival)(
                 latenessInteger = (Date.parse(train.stations[stationCode].actual.arrival) - Date.parse(train.stations[stationCode].scheduled.arrival)) /1000 / 60
             )
-            // else if (train.stations[stationCode].estimated.arrival){
-            //     latenessInteger = Date.parse(train.stations[stationCode].estimated.arrival) / 1000 / 60 - Date.parse(train.stations[stationCode].scheduled.arrival) / 1000 / 60
-            // }
+            else if (train.stations[stationCode].estimated.arrival){
+                latenessInteger = Date.parse(train.stations[stationCode].estimated.arrival) / 1000 / 60 - Date.parse(train.stations[stationCode].scheduled.arrival) / 1000 / 60
+            }
             else{
                 latenessInteger = 0
             }
@@ -157,6 +157,9 @@ async function Run(fetchNew = true){
             // else if (train.stations[stationCode].estimated.arrival){
             //     latenessInteger = Date.parse(train.stations[stationCode].estimated.arrival) / 1000 / 60 - Date.parse(train.stations[stationCode].scheduled.arrival) / 1000 / 60
             // }
+            else if(train.stations[stationCode].estimated.departure)(
+                latenessIntegerdep = (Date.parse(train.stations[stationCode].estimated.departure) - Date.parse(train.stations[stationCode].scheduled.departure)) /1000 / 60
+            )
             else{
                 latenessIntegerdep = 0
             }
@@ -169,10 +172,16 @@ async function Run(fetchNew = true){
             DepartureElement.style.color = "#3284db"
         }
         if (latenessIntegerdep == 0){
-            DepartureElement.style.color = "#267802"
+            DepartureElement.style.color = "#199400"
         }
         if (latenessIntegerdep < 31 && latenessIntegerdep > 0){
-            DepartureElement.style.color = "#b08100"
+            DepartureElement.style.color = "#ffd000"
+        }
+        if (latenessIntegerdep < 121 && latenessIntegerdep > 30){
+            DepartureElement.style.color = "#e06602"
+        }
+        if (latenessIntegerdep > 120){
+            DepartureElement.style.color = "#940000"
         }
         let TimeZoneElement = document.createElement("span")
         TimeZoneElement.innerHTML = train.stations[stationCode].tz;

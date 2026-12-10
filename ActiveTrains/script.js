@@ -35,6 +35,7 @@ async function run(datainfo){
     LoadingHi.innerHTML = trainsactive.length + " Currently Active Trains"
     stops.style.display = 'block'
     RandomButton.style.display = 'block'
+    let currentStation
     for (let trainNumber in data) {
         for (let train of data[trainNumber]) {
             let originCode = train.terminuses[0]
@@ -51,16 +52,16 @@ async function run(datainfo){
             
                 // Skip if station is missing from stations_snapshot
                 if (train.stations_snapshot[stationCode] == undefined) {
-                    console.log(stationCode)
-                    console.log(stationIndexJSON[stationCode].StationName)
-                    console.log(stationIndexJSON[stationCode])
+                    // console.log(stationCode)
+                    // console.log(stationIndexJSON[stationCode].StationName)
+                    // console.log(stationIndexJSON[stationCode])
                     stationName = stationIndexJSON[stationCode].StationName ?? stationCode
                     continue;
                 }
                 else{
-                    console.log(stationCode)
-                    console.log(stationIndexJSON[stationCode].StationName)
-                    console.log(stationIndexJSON[stationCode])
+                    // console.log(stationCode)
+                    // console.log(stationIndexJSON[stationCode].StationName)
+                    // console.log(stationIndexJSON[stationCode])
                     stationName = train?.stations_snapshot[stationCode]?.station_name ?? stationIndexJSON[stationCode].StationName ?? stationCode
                 }
                         
@@ -72,15 +73,48 @@ async function run(datainfo){
             
                 // First station hasn't been left yet
                 if (lastStation == null) {
+                    currentStation = stationCode
                     location = "At " + stationName;
                 } else {
+                    currentStation = stationCode
                     location = "Near " + stationName;
                 }
-            
+                console.log(currentStation)
                 break;
             }
-
             let row = document.createElement("div")
+            let latenessIntegerdep
+            if (train?.stations[currentStation]?.scheduled?.departure){
+                if (train.stations[currentStation].scheduled.departure){
+                    if(train.stations[currentStation].actual.departure)(
+                        latenessIntegerdep = (Date.parse(train.stations[currentStation].actual.departure) - Date.parse(train.stations[currentStation].scheduled.departure)) /1000 / 60
+                    )
+                    else if (train.stations[currentStation].estimated.departure){
+                        latenessIntegerdep = Date.parse(train.stations[currentStation].estimated.departure) / 1000 / 60 - Date.parse(train.stations[currentStation].scheduled.departure) / 1000 / 60
+                    }
+                    else{
+                        latenessIntegerdep = 0
+                    }
+                }
+                else{
+                    latenessIntegerdep = 0
+                }
+                if (latenessIntegerdep < 0){
+                    row.style.color = "#3284db"
+                }
+                if (latenessIntegerdep == 0){
+                    row.style.color = "#199400"
+                }
+                if (latenessIntegerdep < 31 && latenessIntegerdep > 0){
+                    row.style.color = "#ffd000"
+                }
+                if (latenessIntegerdep < 121 && latenessIntegerdep > 30){
+                    row.style.color = "#e06602"
+                }
+                if (latenessIntegerdep > 120){
+                    row.style.color = "#940000"
+                }
+            }
             let NumberElement = document.createElement("span")
             if (dev == true){
                 NumberElement.innerHTML = "<a href = '/Train/index.html?number=" + train.train_number + "'>" + train.train_number + "</a>"
