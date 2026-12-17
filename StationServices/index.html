@@ -1,0 +1,29 @@
+<html>
+    <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>Station - OnTrack</title>
+    <link href="style.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+    <input type = "text" placeholder="Station Code" id = "stncode">
+    <button onclick = "Run()">Find Train</button>
+    <h2 id = "loading"></h2>
+    <h2 id = "infoBanner"></h2>
+
+    <div class = "container">
+            <div id = "stops">
+                <!--  style="display: none;" -->
+                <div id = "titlerow">
+                    <span>Train Number</span>
+                    <span>Train Name</span>
+                    <span>Destination</span>
+                    <span>Scheduled Time</span>
+                    <span>Actual Time</span>
+                    <span>Note</span>
+                </div>
+            </div>
+    </div>
+    <script src="script.js" crossorigin="anonymous"></script>
+</body>
+</html>
